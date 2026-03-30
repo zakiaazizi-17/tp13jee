@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon Profil | OAuth2 Security</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8faff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #1a233a;
+        }
+        /* Structure principale : Barre latérale + Contenu principal */
+        .wrapper {
+            display: flex;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar (Barre latérale gauche) */
+        .sidebar {
+            width: 320px;
+            background-color: #fff;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-right: 1px solid #f1f3f9;
+            text-align: center;
+            overflow-y: auto;
+        }
+        .profile-picture-container {
+            margin-bottom: 25px;
+        }
+        .profile-picture {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            background-color: #f0f3ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: #476bed;
+            font-weight: 700;
+        }
+        h3.profile-name {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: #1a233a;
+            margin-bottom: 10px;
+        }
+        .profile-email {
+            color: #727e94;
+            font-size: 0.95rem;
+            margin-bottom: 40px;
+            word-break: break-all;
+        }
+        .status-badge {
+            background-color: #e6f7ec;
+            color: #1db158;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .status-badge i { font-size: 0.75rem; margin-right: 6px; }
+
+        .logout-btn {
+            background-color: #fff;
+            border: 1px solid #e1e6ef;
+            color: #476bed;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: auto;
+            transition: all 0.2s ease;
+        }
+        .logout-btn:hover {
+            background-color: #f8faff;
+            border-color: #d1d9e7;
+            color: #3856ca;
+        }
+
+        /* Contenu principal (Côté droit) */
+        .main-content {
+            flex: 1;
+            padding: 50px;
+            overflow-y: auto;
+        }
+        .content-header { margin-bottom: 40px; }
+        .content-title { font-weight: 800; font-size: 2.2rem; }
+        .content-subtitle { color: #727e94; font-size: 1rem; }
+
+        /* Les Cartes d'information */
+        .info-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(71, 107, 237, 0.05);
+            border: 1px solid #f1f3f9;
+        }
+        .card-title-flex {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        .card-title-flex i {
+            color: #476bed;
+            background-color: #f0f3ff;
+            width: 35px; height: 35px;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            margin-right: 15px; font-size: 1rem;
+        }
+        .card-title-flex h5 { margin-bottom: 0; font-weight: 700; color: #1a233a; }
+
+        /* Grille de données dans les cartes */
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .data-item {
+            background-color: #fcfdfe;
+            border: 1px solid #f1f3f9;
+            padding: 15px 20px;
+            border-radius: 12px;
+        }
+        .data-label { color: #a1abc0; font-size: 0.8rem; margin-bottom: 4px; }
+        .data-value { font-weight: 600; color: #1a233a; font-size: 0.95rem; }
+
+        @media (max-width: 992px) {
+            .wrapper { flex-direction: column; overflow: visible; height: auto; }
+            .sidebar { width: 100%; border-right: none; border-bottom: 1px solid #f1f3f9; height: auto; }
+            .main-content { padding: 30px; }
+            .data-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="sidebar">
+        <div class="profile-picture-container">
+            <img th:if="${picture != null}" th:src="${picture}" alt="Profil" class="profile-picture" />
+            <div th:if="${picture == null}" class="profile-picture">
+                <span th:text="${#strings.substring(name,0,1)}">U</span>
+            </div>
+        </div>
+
+        <h3 class="profile-name" th:text="${name}">Utilisateur</h3>
+        <p class="profile-email" th:text="${email}">mail@example.com</p>
+
+        <div class="status-badge"><i class="fas fa-check-circle"></i> Profil chargé avec succès</div>
+
+        <a href="/logout" class="logout-btn">
+            <i class="fas fa-sign-out-alt me-2"></i> Se déconnecter
+        </a>
+    </div>
+
+    <div class="main-content">
+        <div class="content-header">
+            <h1 class="content-title">Bienvenue sur votre espace</h1>
+            <p class="content-subtitle">Structure moderne avec barre latérale et cartes d'information.</p>
+        </div>
+
+        <div class="info-card">
+            <div class="card-title-flex">
+                <i class="fas fa-id-card"></i>
+                <h5>Résumé du compte</h5>
+            </div>
+
+            <div class="data-grid">
+                <div class="data-item">
+                    <div class="data-label">Nom complet</div>
+                    <div class="data-value" th:text="${name}">Chaimaa AIT ABDELMALEK</div>
+                </div>
+                <div class="data-item">
+                    <div class="data-label">Prénom</div>
+                    <div class="data-value" th:text="${#strings.arraySplit(name, ' ')[0]}">Chaimaa</div>
+                </div>
+                <div class="data-item">
+                    <div class="data-label">Adresse email</div>
+                    <div class="data-value" th:text="${email}">c.aitabdelmalek0698@uca.ac.ma</div>
+                </div>
+                <div class="data-item">
+                    <div class="data-label">Langue / locale</div>
+                    <div class="data-value">Français (fr)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="card-title-flex">
+                <i class="fas fa-info-circle"></i>
+                <h5>À propos de cette page</h5>
+            </div>
+            <p class="card-text text-secondary mt-3" style="line-height: 1.6; font-size: 0.95rem;">
+                L'ancienne version affichait une structure très simple. Cette version adopte une mise en page
+                différente avec une barre latérale, des cartes d'information et un style visuel plus travaillé
+                grâce à Bootstrap et FontAwesome, pour se rapprocher de l'exemple que vous avez fourni.
+            </p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

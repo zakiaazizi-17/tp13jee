@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Bienvenue | OAuth2 Security</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Styles personnalisés pour recréer l'esthétique épurée que tu veux */
+        body {
+            background-color: #f8faff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-card {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(71, 107, 237, 0.1);
+            max-width: 900px;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+        }
+        .info-side {
+            background-color: #ffffff;
+            padding: 50px;
+            width: 60%;
+            border-right: 1px solid #f1f3f9;
+        }
+        .login-side {
+            background-color: #fff;
+            padding: 50px;
+            width: 40%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .header-tags {
+            font-size: 0.8rem;
+            color: #727e94;
+            margin-bottom: 20px;
+        }
+        .header-tags span {
+            color: #476bed;
+            font-weight: 600;
+        }
+        h1.title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #1a233a;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+        .description {
+            color: #727e94;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+        .info-item {
+            margin-bottom: 25px;
+            display: flex;
+            align-items: start;
+        }
+        .info-icon {
+            color: #476bed;
+            background-color: #f0f3ff;
+            font-size: 1.1rem;
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            margin-top: 3px;
+        }
+        .info-text h6 {
+            margin-bottom: 2px;
+            color: #1a233a;
+            font-weight: 700;
+        }
+        .info-text p {
+            color: #727e94;
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+        .login-btn {
+            background-color: #476bed;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+        .login-btn:hover {
+            background-color: #3856ca;
+            transform: translateY(-2px);
+            color: white;
+        }
+        .login-side-title {
+            font-weight: 700;
+            color: #1a233a;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+        .login-side p {
+            font-size: 0.95rem;
+            color: #727e94;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+        @media (max-width: 768px) {
+            .login-card { flex-direction: column; max-width: 450px; }
+            .info-side, .login-side { width: 100%; padding: 30px; }
+            .info-side { border-right: none; border-bottom: 1px solid #f1f3f9; }
+            h1.title { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <div class="info-side">
+        <div class="header-tags">
+            <span>OAuth2</span> • <span>Spring Security</span> • <span>Google</span>
+        </div>
+        <h1 class="title">Accès rapide à votre espace personnel</h1>
+        <p class="description">
+            Cette application démontre une authentification Google avec une interface plus moderne,
+            structurée et facile à présenter dans un TP, comme vous l'avez demandé.
+        </p>
+
+        <div class="info-item">
+            <div class="info-icon"><i class="fas fa-lock"></i></div>
+            <div class="info-text">
+                <h6>Connexion sécurisée</h6>
+                <p>Authentification via le compte Google</p>
+            </div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-icon"><i class="fas fa-user-check"></i></div>
+            <div class="info-text">
+                <h6>Profil personnalisé</h6>
+                <p>Affichage des principales informations du compte</p>
+            </div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-icon"><i class="fas fa-window-restore"></i></div>
+            <div class="info-text">
+                <h6>Interface repensée</h6>
+                <p>Disposition différente pour éviter la ressemblance</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="login-side">
+        <h2 class="login-side-title">Commencer</h2>
+        <p>Connecte-toi avec Google pour accéder directement à la page profil.</p>
+        <a href="/oauth2/authorization/google" class="login-btn">
+            <i class="fab fa-google me-2"></i> Continuer avec Google
+        </a>
+        <p class="mt-4" style="font-size: 0.8rem; color: #a1abc0;">
+            Après connexion, tu seras redirigé vers <span style="font-family: monospace; color: #476bed;">/profile</span>.
+        </p>
+    </div>
+</div>
+
+</body>
+</html>
